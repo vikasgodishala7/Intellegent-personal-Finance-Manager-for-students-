@@ -1,0 +1,53 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Student Finance Manager</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .alert { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>📊 Student Finance Dashboard</h1>
+
+    {% if alert %}
+        <p class="alert">{{ alert }}</p>
+    {% endif %}
+
+    <h2>Total Spent: ₹{{ total_spent }}</h2>
+    <h2>Goal: ₹{{ goals.savings_goal }} | Current Savings: ₹{{ goals.current_savings }}</h2>
+
+    {% if future_spending %}
+        <p>🔮 Predicted Next Expense: ₹{{ future_spending }}</p>
+    {% endif %}
+
+    <h3>Add Expense</h3>
+    <form method="post" action="/add">
+        <input type="text" name="description" placeholder="Expense description" required>
+        <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+        <input type="date" name="date" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h3>Set Goal</h3>
+    <form method="post" action="/set_goal">
+        <input type="number" name="goal" step="0.01" placeholder="New Goal Amount" required>
+        <button type="submit">Update Goal</button>
+    </form>
+
+    <h3>Expenses</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Description</th><th>Amount</th><th>Category</th><th>Date</th>
+        </tr>
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e.description }}</td>
+            <td>₹{{ e.amount }}</td>
+            <td>{{ e.category }}</td>
+            <td>{{ e.date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
